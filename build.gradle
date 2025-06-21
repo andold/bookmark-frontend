@@ -43,7 +43,7 @@ repositories {
 }
 
 dependencies {
-	implementation("kr.andold:utils:0.0.7")
+	implementation("kr.andold:utils:0.1.0-SNAPSHOT")
 	implementation("org.apache.zookeeper:zookeeper:3.9.3")
 	implementation("org.postgresql:postgresql:42.7.4")
 
