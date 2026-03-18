@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { Row, Col, Button, Collapse } from "react-bootstrap";
+import "katex/dist/katex.min.css";
+import "./BookmarkViewCard.css";
 
 // model, domain
 import Bookmark from "../model/Bookmark";
 
 // store
 import store from "../store/BookmarkStore";
+import { InlineMath } from "react-katex";
 
 // BookmarkViewCard.tsx
 export function BookmarkViewCard(props: any) {
@@ -69,7 +72,7 @@ function Bookmark1(props: any) {
 					aria-expanded={open}
 					title={title}
 					onClick={handleOnClickBookmark}
-				>{bookmark.title}</Button>
+				><BookmarkTitle title={bookmark.title} /></Button>
 				<Collapse in={open}>
 					<Row className="m-0 p-1" id={"aria-controls-" + bookmark.sid}>
 						{
@@ -88,6 +91,21 @@ function Bookmark1(props: any) {
 		</Col>
 	);
 
+}
+function BookmarkTitle(props: any) {
+	const title: string = props.title;
+	
+	if (!title) {
+		return (<></>);
+	}
+
+	if (!title.includes("{")) {
+		return (<>{title}</>);
+	}
+
+	return (<>
+		<InlineMath math={title + " "} />
+	</>);
 }
 function Bookmark2(props: any) {
 	const { bookmark, onClickBookmark } = props;
@@ -151,9 +169,7 @@ function Bookmark0(props: any) {
 				<span
 					className={"me-1 text-nowrap " + (bookmark!.children!.length ? "text-primary fw-bold" : "text-black")}
 					title={title}
-				>
-					{bookmark!.title}
-				</span>
+				><BookmarkTitle title={bookmark.title} /></span>
 			</div>
 		);
 	}
@@ -166,9 +182,7 @@ function Bookmark0(props: any) {
 				target="_blank"
 				rel="noopener noreferrer"
 				onClick={(event) => onClickBookmark(bookmark, event)}
-			>
-				{bookmark!.title}
-			</a>
+			><BookmarkTitle title={bookmark.title} /></a>
 		</div>
 	);
 }

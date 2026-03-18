@@ -86,7 +86,7 @@ export function BookmarkViewAgGridTree(props: any) {
 }
 
 function calculateColumnDefs(mapBookmark: Map<number, Bookmark>, onRemove: any, onCopy: any): any {
-	const defaultColumnDefs = store.columnDefs(mapBookmark);
+	const defaultColumnDefs = store.columnDefs(mapBookmark, ["created", "updated"]);
 	return [
 		...defaultColumnDefs,
 		{

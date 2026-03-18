@@ -52,20 +52,13 @@ function BookmarkContainer(props: any) {
 			onChange={() => setRefresh(!refresh)}
 		/>
 		<BookmarkViewCard
-			show={mode % 3 === 0}
+			show={mode % 2 === 0}
 			bookmarks={bookmarks}
 			onClick={(bookmark: Bookmark) => store.increaseCount(bookmark, () => setRefresh(!refresh))}
 		/>
 		<BookmarkViewAgGridTree
-			show={mode % 3 === 1}
+			show={mode % 2 === 1}
 			keyword={keyword}
-			bookmarks={bookmarks}
-			onRemove={handleOnRemove}
-			onCopy={handleOnCopy}
-			onUpdate={handleOnUpdate}
-		/>
-		<BookmarkViewAgGrid
-			show={mode % 3 === 2}
 			bookmarks={bookmarks}
 			onRemove={handleOnRemove}
 			onCopy={handleOnCopy}

@@ -215,6 +215,7 @@ class BookmarkStore {
 		return this.findCollapsedParent(bookmark.parent, [...parents, bookmark]);
 	}
 	columnDefs(mapBookmark: Map<number, Bookmark>, hides?: string[]): ColDef[] {
+		console.log(mapBookmark, hides);
 		return [{
 			field: "id",
 			hide: hides && hides.includes("id"),
@@ -230,7 +231,7 @@ class BookmarkStore {
 			editable: true,
 			cellStyle: cellStyleLeft,
 			width: 128,
-			flex: 1,
+			flex: 2,
 		}, {
 			field: "url",
 			editable: true,
@@ -244,6 +245,7 @@ class BookmarkStore {
 			hide: hides && hides.includes("description"),
 			cellStyle: cellStyleLeft,
 			width: 128,
+			flex: 1,
 		},
 		{
 			field: "pid",
