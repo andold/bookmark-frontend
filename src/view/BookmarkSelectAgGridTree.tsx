@@ -1,4 +1,4 @@
-import React, { useRef, useMemo, useEffect, useState, forwardRef } from "react";
+import { useRef, useMemo, useEffect, useState, forwardRef } from "react";
 import { AgGridReact, AgGridReactProps } from "ag-grid-react";
 
 // model, domain
@@ -9,11 +9,11 @@ import store from "../store/BookmarkStore";
 // view
 
 // BookmarkSelectAgGridTree.tsx
-export default forwardRef((props: any, ref: any) => {
+export default forwardRef((props: any, _: any) => {
 	const { mapBookmark, } = props;
 	const [rowData, setRowData] = useState<any[]>([]);
 	const gridRef = useRef<AgGridReact>(null);
-	const columndefs: any = useMemo<AgGridReactProps[]>(() => store.columnDefs(mapBookmark, ["sid", "url", "description", "pid", "count", "created", "updated"]), [props]);
+	const columndefs: any = useMemo<AgGridReactProps[]>(() => store.columnDefs(mapBookmark, ["sid", "url", "description", "pid", "count", "created", "updated"]), [mapBookmark]);
 	function handleOnRowSelected(params: any) {
 		store.update({id: props.data.id, pid: params.data.id}
 			, (a: any, b: any) => {

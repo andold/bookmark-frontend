@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import { forwardRef, useState } from 'react';
 import { Button, Form, Row, Col } from 'react-bootstrap';
 import moment from 'moment';
 import { useDrop } from 'react-dnd';
 import { NativeTypes } from 'react-dnd-html5-backend';
 
 // DragAndDropFile.tsx
-export default ((props: any) => {
+export default forwardRef((props: any) => {
 	const { types, onSubmit } = props;
 
 	const [selectedFile, setSelectedFile] = useState({ name: "", type: "", size: 0, lastModifiedDate: "" });

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Form, Row, Col, Button, Dropdown, InputGroup, Modal, CloseButton, Accordion } from "react-bootstrap";
 import moment from "moment";
 import { AgGridReact } from "ag-grid-react";
@@ -17,7 +17,7 @@ import DragAndDropFile from "../view/DragAndDropFile";
 import { ColDef } from "ag-grid-community";
 
 // BookmarkContainer.tsx
-function BookmarkContainer(props: any) {
+function BookmarkContainer(_: any) {
 	const [refresh, setRefresh] = useState<boolean>(false);
 	const [mode, setMode] = useState<number>(0);
 	const [keyword, setKeyword] = useState<string>("한겨레");
@@ -75,58 +75,6 @@ function BookmarkContainer(props: any) {
 }
 export default BookmarkContainer;
 
-function BookmarkViewAgGrid(props: any) {
-	const { show, bookmarks, onUpdate } = props;
-
-	const [mapBookmark, setMapBookmark] = useState<Map<number, Bookmark>>(new Map());
-	const [clones, setClones] = useState<Bookmark[]>([]);
-	const gridRef = useRef<AgGridReact>(null);
-	const columndefs = useMemo<ColDef[]>(() => store.columnDefs(mapBookmark), [mapBookmark]);
-
-	function handleOnCellValueChanged(params: any) {
-		if (!params.value) {
-			return;
-		}
-
-		onUpdate({
-			sid: params.data.sid,
-			id: params.data.id,
-			[params.colDef.field]: params.value,
-		});
-	}
-	function handleOnGridReady() {
-		gridRef.current?.api.sizeColumnsToFit();
-		gridRef.current?.api.setGridOption("domLayout", "autoHeight");
-	}
-
-	useEffect(() => {
-		const map: Map<number, Bookmark> = store.makeMap(bookmarks);
-		setMapBookmark(map);
-	}, [bookmarks]);
-	useEffect(() => {
-		setClones(Array.from(mapBookmark.values()));
-	}, [mapBookmark]);
-
-	if (!show) {
-		return (<></>);
-	}
-
-	return (<>
-		<AgGridReact
-			className="ag-theme-balham-dark"
-			rowData={clones}
-			columnDefs={columndefs}
-			defaultColDef={{
-				sortable: true,
-				resizable: true,
-				suppressMenu: true,
-			}}
-			ref={gridRef}
-			onGridReady={handleOnGridReady}
-			onCellValueChanged={handleOnCellValueChanged}
-		/>
-	</>);
-}
 function SearchSection(props: any) {
 	const { show, keyword, onClickMode, onChangeKeyword, onChange } = props;
 

@@ -1,4 +1,8 @@
 .katex {
-	font: normal 1.05em KaTeX_Main, D2Coding, serif;
-/*	font-family: "D2Coding", "나눔고딕코딩", "맑은 고딕", Courier, Arial, sans-serif;	*/
+	font: normal 1.05em "D2Coding", "나눔고딕코딩", "맑은 고딕", "Times New Roman", Courier, Arial, sans-serif;
+/*	font: [style] [variant] [weight] [size]/[line-height] [family];	*/
+}
+.katex .mathnormal {
+	font-family: D2Coding;
+	font-style: normal;
 }

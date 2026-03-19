@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import { forwardRef, useState } from "react";
 import { Button } from "react-bootstrap";
 
 // CategoryTitleCollapseCellRenderer.tsx
-export default (props: any) => {
+export default forwardRef((props: any, _: any) => {
 	const { api, data, value } = props;
 
 	const [collapsed, setCollapsed] = useState(data!.collapsed);
@@ -27,4 +27,4 @@ export default (props: any) => {
 		</Button>
 		<span className="mx-2">{value}</span>
 	</>);
-};
+});
