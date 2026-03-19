@@ -1,4 +1,4 @@
-import { useRef, useMemo, useEffect, useState, forwardRef } from "react";
+import { useRef, useMemo, useEffect, useState } from "react";
 import { AgGridReact, AgGridReactProps } from "ag-grid-react";
 
 // model, domain
@@ -9,7 +9,7 @@ import store from "../store/BookmarkStore";
 // view
 
 // BookmarkSelectAgGridTree.tsx
-export default forwardRef((props: any, _: any) => {
+export function BookmarkSelectAgGridTree(props: any) {
 	const { mapBookmark, } = props;
 	const [rowData, setRowData] = useState<any[]>([]);
 	const gridRef = useRef<AgGridReact>(null);
@@ -60,7 +60,7 @@ export default forwardRef((props: any, _: any) => {
 			/>
 		</div>
 	</>);
-});
+}
 
 function doesExternalFilterPass(node: any): boolean {
 	if (!node || !node.data || !node.data.parent) {

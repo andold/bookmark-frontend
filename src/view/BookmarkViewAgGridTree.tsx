@@ -1,4 +1,4 @@
-import React, { useRef, useMemo, useEffect, useState } from "react";
+import { useRef, useMemo, useEffect, useState } from "react";
 import { Button, OverlayTrigger, Popover } from "react-bootstrap";
 import { AgGridReact, AgGridReactProps } from "ag-grid-react";
 
@@ -11,7 +11,9 @@ import store from "../store/BookmarkStore";
 // view
 
 export function BookmarkViewAgGridTree(props: any) {
-	const { show, keyword, bookmarks, onRemove, onCopy, onUpdate } = props;
+	const { show, form, onRemove, onCopy, onUpdate } = props;
+	const bookmarks: Bookmark[] = props.bookmarks;
+	const keyword: string = form.keyword;
 
 	const [mapBookmark, setMapBookmark] = useState<Map<number, Bookmark>>(new Map());
 	const [rowData, setRowData] = useState<any[]>([]);
@@ -61,7 +63,7 @@ export function BookmarkViewAgGridTree(props: any) {
 		setMapBookmark(map);
 		const aligned = store.traverseAndPush([], root, []);
 		setRowData(aligned);
-	}, [keyword, bookmarks]);
+	}, [form, bookmarks]);
 
 	if (!show) {
 		return (<></>);

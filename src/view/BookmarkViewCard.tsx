@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Row, Col, Button, Collapse } from "react-bootstrap";
 import "katex/dist/katex.min.css";
 import "./BookmarkViewCard.css";
@@ -12,7 +12,8 @@ import { InlineMath } from "react-katex";
 
 // BookmarkViewCard.tsx
 export function BookmarkViewCard(props: any) {
-	const { show, bookmarks, onClick } = props;
+	const { show, onClick } = props;
+	const bookmarks: Bookmark[] = props.bookmarks;
 	const [major, setMajor] = useState<any[]>([]);
 	useEffect(() => {
 		const map: Map<number, Bookmark> = store.makeMap(bookmarks);

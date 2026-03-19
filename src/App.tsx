@@ -1,4 +1,4 @@
-import React, { useLayoutEffect } from "react";
+import { useLayoutEffect } from "react";
 import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
 import "./App.css";
@@ -14,7 +14,7 @@ export default function App() {
 		document.title = "andold #bookmark #favorite";
 	}, []);
 
-	  return (
+	return (
 		<div className="App">
 			<DndProvider backend={HTML5Backend}>
 				<BookmarkContainer />

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Form, Row, Col, Button, Dropdown, InputGroup, Modal, CloseButton, Accordion } from "react-bootstrap";
+import { Row, Col, Button, Dropdown, InputGroup, Modal, CloseButton, Accordion, Form } from "react-bootstrap";
 import moment from "moment";
 import { AgGridReact } from "ag-grid-react";
 
@@ -7,7 +7,7 @@ import { BookmarkViewCard } from "../view/BookmarkViewCard";
 import { BookmarkViewAgGridTree } from "../view/BookmarkViewAgGridTree";
 
 // model, domain
-import Bookmark from "../model/Bookmark";
+import Bookmark, { SearchForm } from "../model/Bookmark";
 
 // store
 import store from "../store/BookmarkStore";
@@ -17,75 +17,84 @@ import DragAndDropFile from "../view/DragAndDropFile";
 import { ColDef } from "ag-grid-community";
 
 // BookmarkContainer.tsx
-function BookmarkContainer(_: any) {
-	const [refresh, setRefresh] = useState<boolean>(false);
-	const [mode, setMode] = useState<number>(0);
-	const [keyword, setKeyword] = useState<string>("한겨레");
+function BookmarkContainer() {
 	const [bookmarks, setBookmarks] = useState<Bookmark[]>([]);
+	const [form, setForm] = useState<SearchForm>({
+		mode: 0,
+		keyword: "",
+	});
 
 	useEffect(() => {
-		store.search({}, (_: any, response: Bookmark[]) => setBookmarks(response));
-	}, [refresh]);
+		store.search({}, (_: any, response: any) => setBookmarks(response));
+	}, [form]);
 
 	function handleOnRemove(bookmark: Bookmark) {
-		store.remove(bookmark, () => setRefresh(!refresh));
+		store.remove(bookmark, () => setForm({ ...form }));
 	}
 	function handleOnCopy(bookmark: Bookmark) {
-		store.copy(bookmark, () => setRefresh(!refresh));
+		store.copy(bookmark, () => setForm({ ...form }));
 	}
 	function handleOnUpdate(bookmark: Bookmark) {
-		store.update(bookmark, () => setRefresh(!refresh));
+		store.update(bookmark, () => setForm({ ...form }));
 	}
-	function handleOnClickMode() {
-		setMode(mode + 1);
-	}
-	function handleOnChangeKeyword(_keyword: string) {
-		setKeyword(_keyword);
+	function handleOnChange(param: any) {
+		setForm({
+			...form,
+			...param,
+		});
 	}
 
+	console.log(form.mode, form);
 	return (<>
 		<SearchSection
-			show={mode % 3 !== 0}
-			keyword={keyword}
-			onClickMode={handleOnClickMode}
-			onChangeKeyword={handleOnChangeKeyword}
-			onChange={() => setRefresh(!refresh)}
+			show={form.mode % 2 !== 0}
+			form={form}
+			onChange={handleOnChange}
 		/>
 		<BookmarkViewCard
-			show={mode % 2 === 0}
+			show={form.mode % 2 === 0}
+			form={form}
 			bookmarks={bookmarks}
-			onClick={(bookmark: Bookmark) => store.increaseCount(bookmark, () => setRefresh(!refresh))}
+			onClick={(bookmark: Bookmark) => store.increaseCount(bookmark, () => setForm({ ...form }))}
 		/>
 		<BookmarkViewAgGridTree
-			show={mode % 2 === 1}
-			keyword={keyword}
+			show={form.mode % 2 === 1}
+			form={form}
 			bookmarks={bookmarks}
 			onRemove={handleOnRemove}
 			onCopy={handleOnCopy}
 			onUpdate={handleOnUpdate}
+			onChange={handleOnChange}
 		/>
 		<SearchSection
 			show={true}
-			keyword={keyword}
-			onClickMode={handleOnClickMode}
-			onChangeKeyword={handleOnChangeKeyword}
-			onChange={() => setRefresh(!refresh)}
+			form={form}
+			onChange={handleOnChange}
 		/>
 	</>);
 }
 export default BookmarkContainer;
 
 function SearchSection(props: any) {
-	const { show, keyword, onClickMode, onChangeKeyword, onChange } = props;
+	const { show, form, onChange } = props;
 
 	const [showUploadModal, setShowUploadModal] = useState(false);
 	const refSearhKeyword = useRef<any>(null);
 
 	function handleOnKeyDownKeyword(event: any) {
-		(event.key === "Enter") && onChangeKeyword && onChangeKeyword(event.target.value);
+		if (event.key === "Enter") {
+			onChange && onChange({ keyword: event.target.value });
+		}
+	}
+	function handleOnChangeKeyword(event: any) {
+		onChange && onChange({ keyword: event.target.value });
+	}
+	function handleOnClickMode(_: any) {
+		onChange && onChange({ mode: form.mode + 1 });
 	}
 	function handleOnClickSubmit() {
-		refSearhKeyword.current && onChangeKeyword && onChangeKeyword(refSearhKeyword.current?.value);
+		onChange && onChange({ ...form });
+//		refSearhKeyword.current && onChangeKeyword && onChangeKeyword(refSearhKeyword.current?.value);
 	}
 
 	if (!show) {
@@ -96,9 +105,10 @@ function SearchSection(props: any) {
 		<Form>
 			<Row className="mx-0 py-1 bg-dark border-top border-secondary">
 				<Col xs="auto" className="ps-1 pe-1">
-					<Form.Control size="sm" type="search" className="bg-dark text-white" defaultValue={keyword}
+					<Form.Control size="sm" type="search" className="bg-dark text-white" defaultValue={form.keyword}
 						ref={refSearhKeyword}
 						onKeyDown={handleOnKeyDownKeyword}
+						onChange={handleOnChangeKeyword}
 					/>
 				</Col>
 				<Col xs="1" className="px-1 me-auto"></Col>
@@ -115,7 +125,7 @@ function SearchSection(props: any) {
 								<Dropdown.Item onClick={_ => setShowUploadModal(true)}>Upload</Dropdown.Item>
 							</Dropdown.Menu>
 						</Dropdown>
-						<Button size="sm" variant="secondary" className="ms-1" onClick={onClickMode}>MODE</Button>
+						<Button size="sm" variant="secondary" className="ms-1" onClick={handleOnClickMode}>MODE</Button>
 					</InputGroup>
 				</Col>
 			</Row>

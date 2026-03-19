@@ -3,7 +3,7 @@ import { makeAutoObservable } from "mobx";
 import moment from "moment";
 import Bookmark from "../model/Bookmark";
 import repository from "../repository/BookmarkRespository";
-import BookmarkSelectAgGridTree from "../view/BookmarkSelectAgGridTree";
+import { BookmarkSelectAgGridTree } from "../view/BookmarkSelectAgGridTree";
 import TitleCollapseCellRenderer from "../view/CategoryTitleCollapseCellRenderer";
 
 // BookmarkStore.ts

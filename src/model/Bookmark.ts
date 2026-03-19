@@ -14,3 +14,8 @@ export default interface Bookmark {
 	depth: number;
 	collapsed: boolean;
 }
+
+export interface SearchForm {
+	mode: number;
+	keyword: string;
+}
