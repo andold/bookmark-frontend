@@ -25,7 +25,7 @@ npm test -- -t "name"          # 이름으로 테스트 하나만 실행
 ```
 
 - `src/App.test.tsx`는 CRA 기본 템플릿 테스트("learn react")를 손대지 않은 그대로라서 지금 앱에서는 실패합니다.
-- `src/setProxy.js`는 **쓰이지 않습니다**. CRA는 `src/setupProxy.js`라는 이름만 읽습니다. 실제로 적용되는 개발 프록시는 `package.json`의 `"proxy"` 필드입니다.
+- 개발 프록시는 두 가지가 함께 적용됩니다. `/api` 경로는 `src/setupProxy.js`가 `http://localhost:8080/bookmark`로 보내고, 그 밖의 요청(앱이 쓰는 `/terran/...` 포함)은 `package.json`의 `"proxy"`로 갑니다. `http-proxy-middleware`가 v3이므로 `createProxyMiddleware({ pathFilter, target, ... })` 형태로 써야 합니다. v2 방식인 `createProxyMiddleware('/api', {...})`는 오류가 납니다.
 - `"homepage": "."` 설정 때문에 빌드 결과물은 상대 경로로 에셋을 참조합니다(하위 경로에서 서비스되기 때문).
 
 ## 빌드 결과물을 커밋함
