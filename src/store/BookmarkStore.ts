@@ -2,7 +2,7 @@ import { ColDef } from "ag-grid-community";
 import { makeAutoObservable } from "mobx";
 import moment from "moment";
 import Bookmark from "../model/Bookmark";
-import repository from "../repository/BookmarkRespository";
+import repository from "../repository/BookmarkRepository";
 import { BookmarkSelectAgGridTree } from "../view/BookmarkSelectAgGridTree";
 import TitleCollapseCellRenderer from "../view/CategoryTitleCollapseCellRenderer";
 

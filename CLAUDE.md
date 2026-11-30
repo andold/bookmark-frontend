@@ -36,7 +36,7 @@ npm test -- -t "name"          # 이름으로 테스트 하나만 실행
 
 호출 흐름은 `container` → `store` → `repository` → 백엔드 순서입니다.
 
-- **`repository/BookmarkRespository.ts`** (파일 이름 오타 주의) — `/terran/bookmark/*`를 axios로 호출합니다. 모든 메서드는 `(request, onSuccess?, onError?, element?)` 콜백 규약을 따르고, 성공하면 `onSuccess(request, responseData, element)`를 호출합니다. 예외는 `deduplicate`로, `(onSuccess, onError, element)` 형태이며 `onSuccess(data, element)`를 호출합니다.
+- **`repository/BookmarkRepository.ts`** — `/terran/bookmark/*`를 axios로 호출합니다. 모든 메서드는 `(request, onSuccess?, onError?, element?)` 콜백 규약을 따르고, 성공하면 `onSuccess(request, responseData, element)`를 호출합니다. 예외는 `deduplicate`로, `(onSuccess, onError, element)` 형태이며 `onSuccess(data, element)`를 호출합니다.
 - **`store/BookmarkStore.ts`** — MobX 싱글턴(`makeAutoObservable`)이지만 컴포넌트가 이를 observe 하지는 않습니다. repository를 그대로 호출하는 통로이자 트리 유틸리티 모음으로 쓰입니다.
   - `makeMap(bookmarks)`는 `search`가 돌려준 평면 목록을 트리로 바꾸며, 각 `Bookmark` 객체를 직접 수정합니다(`parent`, `children`, `depth`, `collapsed`). 루트는 `id === 0`, `pid === 0`, `id === pid` 중 하나에 해당하는 노드입니다. 없으면 가상의 `ROOT_DEFAULT`(id `123456789`)를 쓰고, 부모를 찾지 못한 노드는 여기에 붙습니다. 자식은 `count` 내림차순으로 정렬됩니다.
   - 데이터에 순환 참조가 있을 수 있으므로, 트리 순회 함수(`checkCircleLoop`, `traverseAndSetDepth`, `traverseAndPush`, `findCollapsedParent`)는 `parents` 목록을 들고 다니며 무한 루프를 막습니다. 새 순회 로직을 추가할 때도 이 방식을 유지해야 합니다.
