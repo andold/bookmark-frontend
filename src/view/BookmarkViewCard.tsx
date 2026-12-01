@@ -24,7 +24,7 @@ export function BookmarkViewCard(props: any) {
 			return;
 		}
 
-		setMajor(root.children.sort((a: any, b: any) => b.count - a.count));
+		setMajor(root.children.sort(store.compareByCountThenTitle));
 	}, [bookmarks]);
 
 	if (!show) {
@@ -62,7 +62,7 @@ function Bookmark1(props: any) {
 	}
 	useEffect(() => {
 		setTitle(bookmark!.url + " " + bookmark!.description + " #" + bookmark!.count);
-		setChildren(bookmark!.children!.sort((a: any, b: any) => b.count - a.count));
+		setChildren(bookmark!.children!.sort(store.compareByCountThenTitle));
 	}, [bookmark]);
 
 	return (
@@ -112,7 +112,7 @@ function Bookmark2(props: any) {
 	const { bookmark, onClickBookmark } = props;
 	const [children, setChildren] = useState([]);
 	useEffect(() => {
-		setChildren(bookmark!.children!.sort((a: any, b: any) => b.count - a.count));
+		setChildren(bookmark!.children!.sort(store.compareByCountThenTitle));
 	}, [bookmark]);
 
 	return (
@@ -141,7 +141,7 @@ function Bookmark4(props: any) {
 		}
 		/*
 		*/
-		setChildren(bookmark!.children!.sort((a: any, b: any) => b.count - a.count));
+		setChildren(bookmark!.children!.sort(store.compareByCountThenTitle));
 	}, [bookmark]);
 
 	return (

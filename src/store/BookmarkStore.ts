@@ -85,6 +85,10 @@ class BookmarkStore {
 	}
 
 	//	utils
+	// 카운트 내림차순, 카운트가 같으면 제목 사전순
+	compareByCountThenTitle(a: Bookmark, b: Bookmark): number {
+		return ((b.count || 0) - (a.count || 0)) || (a.title || "").localeCompare(b.title || "");
+	}
 	root(bookmarks: Bookmark[]): Bookmark | null {
 		for (let bookmark of bookmarks) {
 			if (bookmark.id === 0 || bookmark.pid === 0 || bookmark.id === bookmark.pid) {
@@ -158,7 +162,7 @@ class BookmarkStore {
 
 		bookmark.depth = depth;
 		bookmark.collapsed = depth > 0;
-		bookmark.children!.sort((a, b) => (b.count || 0) - (a.count || 0));
+		bookmark.children!.sort(this.compareByCountThenTitle);
 		let loopDetect = false;
 		bookmark.children!.forEach(child => {
 			if (!parents) {

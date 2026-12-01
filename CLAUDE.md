@@ -41,7 +41,7 @@ npm test -- -t "name"          # 이름으로 테스트 하나만 실행
 
 - **`repository/BookmarkRepository.ts`** — `/terran/bookmark/*`를 axios로 호출합니다. 모든 메서드는 `(request, onSuccess?, onError?, element?)` 콜백 규약을 따르고, 성공하면 `onSuccess(request, responseData, element)`를 호출합니다. 예외는 `deduplicate`로, `(onSuccess, onError, element)` 형태이며 `onSuccess(data, element)`를 호출합니다.
 - **`store/BookmarkStore.ts`** — MobX 싱글턴(`makeAutoObservable`)이지만 컴포넌트가 이를 observe 하지는 않습니다. repository를 그대로 호출하는 통로이자 트리 유틸리티 모음으로 쓰입니다.
-  - `makeMap(bookmarks)`는 `search`가 돌려준 평면 목록을 트리로 바꾸며, 각 `Bookmark` 객체를 직접 수정합니다(`parent`, `children`, `depth`, `collapsed`). 루트는 `id === 0`, `pid === 0`, `id === pid` 중 하나에 해당하는 노드입니다. 없으면 가상의 `ROOT_DEFAULT`(id `123456789`)를 쓰고, 부모를 찾지 못한 노드는 여기에 붙습니다. 자식은 `count` 내림차순으로 정렬됩니다.
+  - `makeMap(bookmarks)`는 `search`가 돌려준 평면 목록을 트리로 바꾸며, 각 `Bookmark` 객체를 직접 수정합니다(`parent`, `children`, `depth`, `collapsed`). 루트는 `id === 0`, `pid === 0`, `id === pid` 중 하나에 해당하는 노드입니다. 없으면 가상의 `ROOT_DEFAULT`(id `123456789`)를 쓰고, 부모를 찾지 못한 노드는 여기에 붙습니다. 자식은 `compareByCountThenTitle`(`count` 내림차순, 같으면 `title` 사전순)로 정렬됩니다. 카드 화면의 정렬도 같은 함수를 씁니다.
   - 데이터에 순환 참조가 있을 수 있으므로, 트리 순회 함수(`checkCircleLoop`, `traverseAndSetDepth`, `traverseAndPush`, `findCollapsedParent`)는 `parents` 목록을 들고 다니며 무한 루프를 막습니다. 새 순회 로직을 추가할 때도 이 방식을 유지해야 합니다.
   - `columnDefs(...)`는 AG Grid 컬럼 정의를 제공합니다. `pid` 셀 에디터(`BookmarkSelectAgGridTree`)와 제목 접기/펼치기 렌더러도 여기서 지정합니다.
 - **`container/BookmarkContainer.tsx`** — 상태(`bookmarks`, `form = {mode, keyword}`)를 가집니다. `form`이 바뀌면 `store.search({})`로 전체를 다시 불러오며, 변경 작업 후에는 `setForm({...form})`을 호출해 화면을 갱신합니다. `form.mode`의 짝/홀에 따라 두 화면이 전환됩니다.
