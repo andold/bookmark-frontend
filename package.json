@@ -55,5 +55,11 @@
 	},
 	"devDependencies": {
 		"react-scripts": "^5.0.1"
+	},
+	"jest": {
+		"transformIgnorePatterns": [
+			"node_modules/(?!(react-dnd|react-dnd-html5-backend|dnd-core|@react-dnd)/).+\\.(js|jsx|mjs|cjs|ts|tsx)$",
+			"^.+\\.module\\.(css|sass|scss)$"
+		]
 	}
 }

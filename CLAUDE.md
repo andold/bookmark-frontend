@@ -24,7 +24,10 @@ npm test -- --watchAll=false   # 1회 실행
 npm test -- -t "name"          # 이름으로 테스트 하나만 실행
 ```
 
-- `src/App.test.tsx`는 CRA 기본 템플릿 테스트("learn react")를 손대지 않은 그대로라서 지금 앱에서는 실패합니다.
+- 테스트 작성 시 주의할 점:
+  - `react-dnd` 계열은 ESM 전용 패키지라서 `package.json`의 `jest.transformIgnorePatterns`에서 변환 대상으로 빼 두었습니다. ESM 전용 패키지를 새로 쓰면 이 목록에 추가해야 합니다. Windows에서는 Jest가 패턴의 `/`를 경로 구분자로 바꾸므로 `[/\\]` 같은 문자 클래스를 쓰지 말고 `/`만 써야 합니다.
+  - CRA는 `resetMocks: true`가 기본값이라 `jest.mock` 팩토리 안의 `jest.fn(구현)`은 테스트마다 구현이 지워집니다. 고정 응답이 필요하면 일반 함수를 쓰거나 `beforeEach`에서 구현을 지정합니다.
+  - 백엔드 호출은 `src/App.test.tsx`처럼 `./repository/BookmarkRepository`를 mock 해서 막습니다.
 - 개발 프록시는 두 가지가 함께 적용됩니다. `/api` 경로는 `src/setupProxy.js`가 `http://localhost:8080/bookmark`로 보내고, 그 밖의 요청(앱이 쓰는 `/terran/...` 포함)은 `package.json`의 `"proxy"`로 갑니다. `http-proxy-middleware`가 v3이므로 `createProxyMiddleware({ pathFilter, target, ... })` 형태로 써야 합니다. v2 방식인 `createProxyMiddleware('/api', {...})`는 오류가 납니다.
 - `"homepage": "."` 설정 때문에 빌드 결과물은 상대 경로로 에셋을 참조합니다(하위 경로에서 서비스되기 때문).
 
